@@ -14,7 +14,7 @@
     long2: { label: '横動画（8:00〜14:59）', price: 15000, first: 10000, long: 12000 },
     long3: { label: '横動画（15:00〜19:59）', price: 18000, first: 13000, long: 15000 },
     long4: { label: '横動画（20:00以上）', price: null },
-    plan:  { label: '企画動画', price: null }
+    plan:  { label: '企画系動画（ショート）', price: 5000, first: 5000, long: 5000 }
   };
   var THUMB = { price: 1000, first: 0, long: 500 };
   var CLIP = 1000;                   // シーン抜粋をおまかせ
