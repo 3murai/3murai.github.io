@@ -3,395 +3,447 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>さ村井 Portfolio</title>
-<meta name="description" content="切り抜き動画編集者 さ村井のポートフォリオ。横動画とショート、全309本。料金と見積もりも。">
+<title>さ村井 | 切り抜き動画編集のポートフォリオ</title>
+<meta name="description" content="切り抜き動画編集者 さ村井のポートフォリオ。にじさんじを中心とした横動画とショートの制作実績、料金表、見積もりシミュレーター。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Old+Mincho:wght@900&family=Yuji+Syuku&family=Shippori+Antique+B1&family=Reggae+One&family=Zen+Kaku+Gothic+New:wght@900&family=Noto+Sans+JP:wght@400;500;700;900&family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <style>
-/* さ村井 — portfolio.
-   Paper white, ink black, one vermilion for the cut. Horizontal works are 16:9 frames, shorts are
-   9:16 phones. Opening: an edit timeline plays the name (tracks, clips, playhead), then collapses and lifts.
-   Everything else rises out of masks as it enters. Single look by design. */
+/* さ村井 portfolio
+   白地に、編集ソフトのタイムラインのような落ち着いた藍色を1色。角を丸めたカード、やわらかい影。
+   見出しは丸ゴシック、本文はゴシック。動きは控えめにして、作品のサムネイルを主役にする。 */
 :root {
-  --bg: #f2f0eb; --paper: #fbfaf7; --ink: #111110; --muted: #6d6a63; --line: #d8d4cb; --cut: #ff3d17;
+  --bg: #ffffff;
+  --soft: #f4f6fa;        /* セクションの地 */
+  --card: #ffffff;
+  --ink: #1d2433;         /* 文字 */
+  --sub: #5d6575;         /* 補足 */
+  --line: #e3e7ef;
+  --ai: #2f4fa8;          /* 藍：ボタン・リンク */
+  --ai-dk: #233c82;
+  --ai-lt: #e8eefc;
+  --mark: #ffe58a;        /* 蛍光ペンの下線 */
+  --red: #d6453d;         /* 依頼バッジ・割引価格 */
+  --round: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Noto Sans JP", sans-serif;
   --sans: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", sans-serif;
-  --en: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --disp: "Dela Gothic One", "Noto Sans JP", sans-serif;
-  --disp-w: 400;
-  --mono: "JetBrains Mono", ui-monospace, monospace;
-  --ease: cubic-bezier(.16, 1, .3, 1);
+  --shadow: 0 1px 2px rgba(29, 36, 51, .06), 0 4px 16px rgba(29, 36, 51, .06);
+  --shadow-up: 0 2px 4px rgba(29, 36, 51, .08), 0 12px 28px rgba(29, 36, 51, .12);
   color-scheme: light;
 }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.8; -webkit-font-smoothing: antialiased; font-feature-settings: "palt"; word-break: auto-phrase; line-break: strict; }
-h1, h2, h3, .hero-sub p, .head p, .t, .tt, .pnotes li, .clients b { text-wrap: balance; }
 *, *::before, *::after { box-sizing: border-box; }
-a { color: inherit; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.85; -webkit-font-smoothing: antialiased; font-feature-settings: "palt"; word-break: auto-phrase; line-break: strict; }
+a { color: var(--ai); }
 img { max-width: 100%; display: block; }
-.wrap { max-width: 1320px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 48px); }
-.mask { display: block; overflow: hidden; }
-.mask > span { display: block; transform: translateY(105%); transition: transform 1.2s var(--ease); }
-.is-in .mask > span, .mask.is-in > span { transform: none; }
-.fade { opacity: 0; transform: translateY(18px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
-.is-in .fade, .fade.is-in { opacity: 1; transform: none; }
+h1, h2, h3 { font-family: var(--round); text-wrap: balance; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--ai); outline-offset: 2px; border-radius: 6px; }
 
-/* ---------- opening: an edit timeline plays the name ----------
-   Tracks draw in, clips snap onto them, the playhead runs across and each clip it passes
-   "plays" one character of the name. Then the picture collapses to a line and lifts away. */
-.op { position: fixed; inset: 0; z-index: 100; background: var(--ink); color: var(--bg); clip-path: inset(0 0 0 0); }
-.op .stagebox { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: clamp(26px, 5vh, 48px); transform-origin: 50% 50%; }
-.op .name { display: flex; gap: .08em; font-family: var(--disp); font-weight: var(--disp-w); font-size: clamp(56px, 11vw, 160px); line-height: 1; }
-.op .name span { display: inline-block; opacity: 0; transform: translateY(30%) scale(1.08); filter: blur(8px); }
-.op .tl { position: relative; width: min(880px, 86vw); display: grid; gap: 7px; padding: 14px 0; }
-.op .track { position: relative; height: 14px; border-top: 1px solid #2b2a28; transform: scaleX(0); transform-origin: left; }
-.op .clip { position: absolute; top: 2px; height: 10px; border-radius: 2px; opacity: 0; transform: translateX(60vw); }
-.op .clip.w { background: #e9e6df; } .op .clip.g { background: #5f5c56; } .op .clip.r { background: var(--cut); }
-.op .ph { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; margin-left: -1px; background: var(--cut); opacity: 0; }
-.op .ph::before { content: ""; position: absolute; left: -5px; top: -8px; border: 6px solid transparent; border-top-color: var(--cut); }
-.op .meta { display: flex; justify-content: space-between; width: min(880px, 86vw); font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: #8d8a83; opacity: 0; font-variant-numeric: tabular-nums; }
-.op .sub2 { font-family: var(--en); font-weight: 700; font-stretch: 75%; font-size: 13px; letter-spacing: .6em; opacity: 0; }
+/* ---------- header ---------- */
+.nav { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .92); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.logo i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--ai); color: #fff; font-style: normal; font-family: var(--round); font-weight: 900; font-size: 16px; }
+.logo b { font-family: var(--round); font-weight: 900; font-size: 19px; letter-spacing: .04em; }
+.logo small { display: block; margin-top: -6px; font-size: 11px; color: var(--sub); font-weight: 500; }
+.nav ul { display: flex; gap: 4px; margin: 0 0 0 auto; padding: 0; list-style: none; }
+.nav ul a { display: block; padding: 8px 12px; border-radius: 8px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 14px; }
+.nav ul a:hover { background: var(--soft); }
+.nav .cta { padding: 10px 18px; font-size: 14px; }
 
-.op.run .track { animation: grow .7s cubic-bezier(.76, 0, .24, 1) forwards; }
-.op.run .track:nth-child(2) { animation-delay: .1s; } .op.run .track:nth-child(3) { animation-delay: .2s; }
-.op.run .meta { animation: fadeIn .5s .3s forwards; }
-.op.run .clip { animation: snap .55s cubic-bezier(.16, 1, .3, 1) forwards; animation-delay: calc(.7s + var(--d) * 70ms); }
-.op.run .ph { animation: fadeIn .2s 1.65s forwards, play 2s 1.7s cubic-bezier(.45, 0, .55, 1) forwards; }
-.op.run .name span { animation: focus .7s cubic-bezier(.16, 1, .3, 1) forwards; }
-.op.run .name span:nth-child(1) { animation-delay: 2.05s; } .op.run .name span:nth-child(2) { animation-delay: 2.65s; } .op.run .name span:nth-child(3) { animation-delay: 3.25s; }
-.op.run .sub2 { animation: track 1s 3.55s cubic-bezier(.16, 1, .3, 1) forwards; }
-.op.out .stagebox { animation: crt .45s cubic-bezier(.76, 0, .24, 1) forwards; }
-.op.out { animation: lift .8s .4s cubic-bezier(.76, 0, .24, 1) forwards; }
-@keyframes grow { to { transform: scaleX(1); } }
-@keyframes snap { to { opacity: 1; transform: none; } }
-@keyframes play { to { left: 100%; } }
-@keyframes focus { to { opacity: 1; transform: none; filter: blur(0); } }
-@keyframes fadeIn { to { opacity: 1; } }
-@keyframes track { from { opacity: 0; letter-spacing: 1.4em; } to { opacity: .8; letter-spacing: .6em; } }
-@keyframes crt { 60% { transform: scaleY(.006) scaleX(1); opacity: 1; } 100% { transform: scaleY(.006) scaleX(0); opacity: 0; } }
-@keyframes lift { to { clip-path: inset(0 0 100% 0); } }
-.op.gone { display: none; }
-/* ---------- nav ---------- */
-.nav { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 50; mix-blend-mode: difference; color: #fff; }
-.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-.nav a { text-decoration: none; }
-.nav .name { font-family: var(--disp); font-weight: var(--disp-w); font-size: 18px; letter-spacing: .06em; }
-.nav ul { display: flex; gap: 26px; margin: 0; padding: 0; list-style: none; font-family: var(--en); font-weight: 500; font-size: 12px; letter-spacing: .16em; }
-.nav ul a { position: relative; }
-.nav ul a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .5s var(--ease); }
-.nav ul a:hover::after { transform: scaleX(1); transform-origin: left; }
+/* ---------- buttons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 24px; border: 1.5px solid var(--ai); border-radius: 999px; background: var(--ai); color: #fff; font: 700 15px/1.2 var(--sans); text-decoration: none; cursor: pointer; transition: background-color .2s, border-color .2s, color .2s, transform .2s, box-shadow .2s; }
+.btn:hover { background: var(--ai-dk); border-color: var(--ai-dk); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(47, 79, 168, .25); }
+.btn.ghost { background: #fff; color: var(--ai); }
+.btn.ghost:hover { background: var(--ai-lt); color: var(--ai-dk); box-shadow: none; }
+.btn .ar { transition: transform .2s; }
+.btn:hover .ar { transform: translateX(3px); }
 
 /* ---------- hero ---------- */
-.hero { min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; padding-block: 96px 40px; }
-.hero-top { display: flex; justify-content: space-between; gap: 16px; font-family: var(--en); font-weight: 500; font-size: 12px; letter-spacing: .18em; color: var(--muted); }
-.dot { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--cut); vertical-align: 1px; animation: pulse 2s ease-in-out infinite; }
-@keyframes pulse { 50% { opacity: .3; } }
-.hero h1 { align-self: end; margin: 0; font-family: var(--disp); font-weight: var(--disp-w); font-size: clamp(72px, 17vw, 260px); line-height: 1; letter-spacing: -.02em; }
-.hero h1 .ch { display: inline-block; transform: translateY(110%); transition: transform 1.3s var(--ease); }
-.hero h1 .ch:nth-child(2) { transition-delay: .08s; } .hero h1 .ch:nth-child(3) { transition-delay: .16s; }
-.hero.is-in h1 .ch { transform: none; }
-.hero h1 .cl { position: relative; display: inline-block; overflow: hidden; padding-bottom: .02em; }
-.hero-sub { display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr)); gap: 24px; align-items: end; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--ink); }
-.hero-sub p { margin: 0; font-size: clamp(15px, 1.4vw, 18px); font-weight: 700; line-height: 1.6; }
-.stat b { display: block; font-family: var(--en); font-weight: 900; font-stretch: 112%; font-size: clamp(22px, 5.4vw, 56px); line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.stat span { font-size: 12px; color: var(--muted); letter-spacing: .08em; }
+.hero { padding-block: clamp(40px, 7vw, 88px) clamp(48px, 7vw, 80px); background: linear-gradient(180deg, var(--ai-lt) 0%, #fff 78%); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.status { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 13px; font-weight: 700; color: #1f7a4d; box-shadow: var(--shadow); }
+.status i { width: 8px; height: 8px; border-radius: 50%; background: #2fb36b; }
+.hero h1 { margin: 18px 0 0; font-weight: 900; font-size: clamp(30px, 4.4vw, 48px); line-height: 1.35; letter-spacing: .01em; }
+.hero h1 .nw { display: inline-block; }
+.hero h1 .mk { background: linear-gradient(transparent 62%, var(--mark) 62%); padding: 0 .08em; }
+.hero .lead { margin: 18px 0 0; max-width: 32em; color: var(--sub); font-size: 16px; }
+.hero .lead b { color: var(--ink); }
+.hero .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 30px 0 0; padding: 0; list-style: none; max-width: 520px; }
+.stats li { padding: 12px 14px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.stats b { display: block; font-family: var(--round); font-weight: 900; font-size: clamp(20px, 2.4vw, 28px); line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stats span { font-size: 12px; color: var(--sub); }
 
-/* ---------- marquee ---------- */
-.marquee { overflow: hidden; background: var(--ink); color: var(--bg); padding-block: 18px; }
-.marquee .track { display: flex; width: max-content; will-change: transform; }
-.marquee span { padding-inline: 28px; font-family: var(--disp); font-weight: var(--disp-w); font-size: clamp(26px, 4vw, 52px); white-space: nowrap; }
-.marquee span::after { content: "✂"; margin-left: 56px; color: var(--cut); font-size: .6em; vertical-align: .2em; }
+.pics { position: relative; display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 14px; align-items: end; }
+.pics a { position: relative; display: block; overflow: hidden; border-radius: 16px; background: #dfe4ee; box-shadow: var(--shadow-up); color: #fff; text-decoration: none; transition: transform .3s; }
+.pics a:hover { transform: translateY(-3px); }
+.pics .v { aspect-ratio: 16 / 9; }
+.pics .s { aspect-ratio: 9 / 16; }
+.pics img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pics .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 14px 12px; background: linear-gradient(transparent, rgba(10, 14, 24, .82)); }
+.pics .lb { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 2px 10px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 11px; font-weight: 700; }
+.pics .tt { margin: 6px 0 0; font-weight: 700; font-size: 14px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pics .s .tt { font-size: 12.5px; -webkit-line-clamp: 3; }
+.pics .vv { font-size: 12px; opacity: .9; }
 
 /* ---------- sections ---------- */
-.sec { padding-block: clamp(80px, 12vw, 160px) 0; scroll-margin-top: 64px; }
-.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: clamp(28px, 4vw, 48px); }
-.head .k { font-family: var(--en); font-weight: 700; font-stretch: 75%; font-size: 12px; letter-spacing: .24em; color: var(--muted); }
-.head h2 { margin: 6px 0 0; font-family: var(--disp); font-weight: var(--disp-w); font-size: clamp(30px, 8.4vw, 96px); line-height: 1.1; letter-spacing: -.01em; }
-.head p { margin: 0; max-width: 30em; color: var(--muted); }
+.sec { padding-block: clamp(56px, 8vw, 96px); }
+.sec.alt { background: var(--soft); }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 24px; margin-bottom: 28px; }
+.head h2 { margin: 0; font-weight: 900; font-size: clamp(24px, 3vw, 32px); line-height: 1.4; }
+.head h2::before { content: ""; display: inline-block; width: 6px; height: .95em; margin-right: 12px; border-radius: 3px; background: var(--ai); vertical-align: -.1em; }
+.head p { margin: 0; color: var(--sub); font-size: 14px; }
 
-/* highlight: the most-watched video and the most-watched short, side by side */
-.hl { display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); gap: clamp(16px, 2vw, 28px); align-items: stretch; }
-.hl a { position: relative; display: block; overflow: hidden; text-decoration: none; color: #fff; background: #ddd8ce; clip-path: inset(10% 0 10% 0); transition: clip-path 1.3s var(--ease); }
-.hl.is-in a { clip-path: inset(0 0 0 0); }
-.hl .v { aspect-ratio: 16 / 9; }
-.hl .s { aspect-ratio: auto; }
-.hl img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
-.hl a:hover img { transform: scale(1.04); }
-.hl .ov { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 18px 16px; background: linear-gradient(transparent, rgba(0, 0, 0, .78)); }
-.hl .lb { font-family: var(--en); font-weight: 600; font-size: 11px; letter-spacing: .2em; color: var(--cut); }
-.hl .tt { margin: 4px 0 0; font-weight: 900; font-size: clamp(15px, 1.6vw, 22px); line-height: 1.5; }
-.hl .s .tt { font-size: 15px; }
-.hl .vv { font-family: var(--en); font-size: 13px; opacity: .85; }
+/* about */
+.about { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.about article { padding: 22px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.about h3 { margin: 0 0 6px; font-size: 17px; font-weight: 900; }
+.about p { margin: 0; color: var(--sub); font-size: 14px; }
+.about .ic { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 12px; border-radius: 12px; background: var(--ai-lt); color: var(--ai); }
+.about svg { width: 22px; height: 22px; }
 
-/* works */
-.bar { position: sticky; top: calc(64px + env(safe-area-inset-top, 0px)); z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding-block: 12px; background: var(--bg); border-bottom: 1px solid var(--line); }
-.tabs { display: inline-flex; gap: 0; border: 1px solid var(--ink); border-radius: 999px; padding: 3px; }
-.tab { padding: 8px 18px; border: 0; border-radius: 999px; background: transparent; color: var(--ink); font: 700 14px/1 var(--sans); cursor: pointer; transition: background-color .3s, color .3s; }
-.tab .n { margin-left: 6px; font-family: var(--en); font-weight: 500; font-size: 12px; opacity: .65; }
-.tab[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+/* works toolbar */
+.bar { position: sticky; top: 64px; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 12px 14px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+.tabs { display: inline-flex; padding: 4px; border-radius: 12px; background: var(--soft); }
+.tab { padding: 8px 16px; border: 0; border-radius: 9px; background: transparent; color: var(--sub); font: 700 14px/1 var(--sans); cursor: pointer; transition: background-color .2s, color .2s; }
+.tab .n { margin-left: 6px; font-weight: 500; font-size: 12px; opacity: .8; }
+.tab[aria-pressed="true"] { background: #fff; color: var(--ai); box-shadow: 0 1px 3px rgba(29, 36, 51, .12); }
 .tog { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; cursor: pointer; }
-.tog input { accent-color: var(--cut); width: 16px; height: 16px; }
+.tog input { accent-color: var(--ai); width: 16px; height: 16px; }
 .bar .sp { flex: 1; }
-.bar select, .bar input[type="search"] { height: 38px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font: 400 13px/1 var(--sans); }
-.bar input[type="search"] { width: min(240px, 100%); }
-.count { margin: 18px 0 0; font-family: var(--en); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bar select, .bar input[type="search"] { height: 38px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font: 400 13px/1 var(--sans); max-width: 100%; }
+.bar input[type="search"] { width: min(220px, 100%); }
+.count { margin: 16px 2px 0; font-size: 13px; color: var(--sub); font-variant-numeric: tabular-nums; }
 
-.g-wide { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 40px 22px; margin-top: 20px; }
-.g-tall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 176px), 1fr)); gap: 26px 16px; margin-top: 20px; }
-.g-mix { column-width: 230px; column-gap: 18px; margin-top: 20px; }
-.g-mix > a { break-inside: avoid; margin-bottom: 26px; }
+.g-wide { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 22px 18px; margin-top: 16px; }
+.g-tall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 18px 14px; margin-top: 16px; }
+.g-mix { column-width: 220px; column-gap: 16px; margin-top: 16px; }
+.g-mix > a { break-inside: avoid; margin-bottom: 18px; }
 
-.c { display: block; min-width: 0; text-decoration: none; opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
-.c.is-in { opacity: 1; transform: none; }
-.c .ph { position: relative; overflow: hidden; background: #ddd8ce; }
+.c { display: block; min-width: 0; overflow: hidden; background: var(--card); border: 1px solid var(--line); border-radius: 14px; color: var(--ink); text-decoration: none; transition: box-shadow .2s, border-color .2s; animation: rise .45s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+.c:hover { box-shadow: var(--shadow-up); border-color: #d3d9e6; }
+.c .ph { position: relative; overflow: hidden; background: #dfe4ee; }
 .c.v .ph { aspect-ratio: 16 / 9; }
-.c.s .ph { aspect-ratio: 9 / 16; border-radius: 10px; }
-.c img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
-.c:hover img { transform: scale(1.06); }
-.c .go { position: absolute; right: 10px; bottom: 10px; display: flex; align-items: center; gap: 6px; padding: 6px 10px; background: var(--cut); color: #fff; font-family: var(--en); font-weight: 600; font-size: 11px; letter-spacing: .1em; transform: translateY(140%); transition: transform .5s var(--ease); }
-.c:hover .go, .c:focus-visible .go { transform: none; }
-.c .tag { position: absolute; left: 8px; top: 8px; padding: 2px 8px; background: var(--cut); color: #fff; font-size: 11px; font-weight: 700; }
-.c .meta { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; font-family: var(--en); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.c .meta b { color: var(--ink); font-weight: 600; }
-.c .t { margin: 3px 0 0; font-size: 14px; font-weight: 700; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-/* shorts read like a phone: text over the picture */
-.c.s .ov { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 10px 10px; background: linear-gradient(transparent, rgba(0, 0, 0, .8)); color: #fff; }
-.c.s .ov .t { margin: 0; font-size: 12.5px; -webkit-line-clamp: 3; }
-.c.s .ov .vv { display: block; margin-top: 4px; font-family: var(--en); font-weight: 600; font-size: 11px; }
-.c.s .go { right: 8px; bottom: auto; top: 8px; transform: translateY(-160%); }
-.more { display: flex; justify-content: center; margin-top: 44px; }
-.btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 28px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--bg); font: 700 14px/1 var(--sans); text-decoration: none; cursor: pointer; transition: background-color .3s, color .3s, border-color .3s; }
-.btn:hover { background: var(--cut); border-color: var(--cut); color: #fff; }
-.btn.ghost { background: transparent; color: var(--ink); }
-.btn.ghost:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.c.s .ph { aspect-ratio: 9 / 16; }
+.c img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.c:hover img { transform: scale(1.03); }
+.c .tag { position: absolute; left: 8px; top: 8px; padding: 2px 9px; border-radius: 6px; background: var(--red); color: #fff; font-size: 11px; font-weight: 700; }
+.c .dur { position: absolute; right: 8px; bottom: 8px; padding: 1px 6px; border-radius: 4px; background: rgba(0, 0, 0, .78); color: #fff; font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.c .body { padding: 10px 12px 12px; }
+.c .t { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.c .meta { display: flex; justify-content: space-between; gap: 8px; margin: 6px 0 0; font-size: 12px; color: var(--sub); font-variant-numeric: tabular-nums; }
+.c .meta b { color: var(--ink); font-weight: 700; }
+.c.s .t { font-size: 13px; -webkit-line-clamp: 3; }
+.more { display: flex; justify-content: center; margin-top: 32px; }
+
+/* thumbnails */
+.thumb-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding: 26px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.thumb-box p { margin: 0; color: var(--sub); }
+.thumb-box b { display: block; color: var(--ink); font-family: var(--round); font-size: 18px; }
 
 /* price */
-.price { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
-.ptable { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.ptable th, .ptable td { padding: 14px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: baseline; }
-.ptable thead th { font-family: var(--en); font-weight: 600; font-size: 11px; letter-spacing: .16em; color: var(--muted); border-bottom-color: var(--ink); }
-.ptable tbody th { font-weight: 700; font-size: 15px; }
-.ptable tbody th small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
-.ptable td { font-family: var(--en); font-weight: 800; font-size: 20px; }
-.ptable td.f { color: var(--cut); font-size: 16px; }
-.ptable td.ask { font-family: var(--sans); font-size: 14px; font-weight: 700; color: var(--muted); }
-.pnotes { margin: 22px 0 0; padding: 0; list-style: none; font-size: 13.5px; color: var(--muted); }
-.pnotes li { padding: 6px 0 6px 18px; position: relative; }
-.pnotes li::before { content: ""; position: absolute; left: 0; top: 16px; width: 8px; height: 2px; background: var(--cut); }
-.est { padding: clamp(20px, 3vw, 32px); background: var(--paper); border: 1px solid var(--line); }
-.est h3 { margin: 0 0 14px; font-size: 18px; }
+.price { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.panel { padding: clamp(18px, 2.4vw, 28px); background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.panel h3 { margin: 0 0 12px; font-size: 18px; font-weight: 900; }
+.tablewrap { overflow-x: auto; }
+.ptable { width: 100%; min-width: 420px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.ptable th, .ptable td { padding: 11px 10px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: middle; }
+.ptable th:first-child { text-align: left; }
+.ptable thead th { background: var(--soft); font-size: 12px; font-weight: 700; color: var(--sub); border-bottom: 0; }
+.ptable thead th:first-child { border-radius: 10px 0 0 10px; }
+.ptable thead th:last-child { border-radius: 0 10px 10px 0; }
+.ptable tbody th { font-weight: 700; font-size: 14px; }
+.ptable tbody th small { display: block; font-weight: 400; font-size: 12px; color: var(--sub); }
+.ptable td { font-weight: 700; font-size: 15px; white-space: nowrap; }
+.ptable td.f { color: var(--red); }
+.ptable td.ask { text-align: center; font-size: 14px; color: var(--sub); }
+.ptable tbody tr:hover { background: #fafbfd; }
+.pnotes { margin: 16px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--sub); }
+.pnotes li { position: relative; padding: 4px 0 4px 20px; }
+.pnotes li::before { content: "✓"; position: absolute; left: 0; top: 4px; color: var(--ai); font-weight: 700; }
+.est { position: sticky; top: 84px; }
 .field { display: grid; gap: 6px; margin: 0 0 14px; }
-.field > span, .field legend { font-size: 12px; font-weight: 700; color: var(--muted); }
+.field > span, .field legend { font-size: 13px; font-weight: 700; color: var(--ink); }
 fieldset.field { border: 0; padding: 0; min-width: 0; }
 .choices { display: flex; flex-wrap: wrap; gap: 6px; }
 .choices label { position: relative; }
 .choices input { position: absolute; opacity: 0; }
-.choices span { display: inline-block; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
-.choices input:checked + span { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.choices span { display: inline-block; padding: 7px 13px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font-size: 13px; cursor: pointer; transition: background-color .15s, color .15s, border-color .15s; }
+.choices span:hover { border-color: var(--ai); }
+.choices input:checked + span { background: var(--ai-lt); color: var(--ai-dk); border-color: var(--ai); font-weight: 700; }
 .choices input:disabled + span { opacity: .4; cursor: not-allowed; }
-.choices input:focus-visible + span { outline: 2px solid var(--cut); outline-offset: 2px; }
+.choices input:focus-visible + span { outline: 3px solid var(--ai); outline-offset: 2px; }
 .row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.input, .textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: 400 14px/1.5 var(--sans); }
+.input, .textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font: 400 14px/1.5 var(--sans); }
+.input:focus, .textarea:focus, .est-msg:focus { outline: 0; border-color: var(--ai); box-shadow: 0 0 0 3px var(--ai-lt); }
 .textarea { resize: vertical; min-height: 80px; }
 .checks { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 14px; font-size: 14px; }
 .checks label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
-.checks input { accent-color: var(--cut); width: 16px; height: 16px; }
-.res { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--ink); }
-.est-total { margin: 0; font-family: var(--en); font-weight: 800; font-size: clamp(36px, 5vw, 56px); line-height: 1.05; font-variant-numeric: tabular-nums; }
-.est-per { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
-.est-lines { list-style: none; margin: 12px 0 16px; padding: 0; }
-.est-lines li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; font-variant-numeric: tabular-nums; }
-.est-lines li span:first-child { color: var(--muted); }
-.est-msg { width: 100%; min-height: 200px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: 400 13px/1.7 var(--sans); resize: vertical; }
-.est-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
-.est-actions .btn { padding: 12px 20px; font-size: 13px; }
-.copied { font-size: 13px; font-weight: 700; color: var(--cut); }
-.est-note, .mailline { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
+.checks input { accent-color: var(--ai); width: 16px; height: 16px; }
+.res { margin-top: 6px; padding: 16px; border-radius: 14px; background: var(--soft); }
+.res .lab { margin: 0; font-size: 12px; font-weight: 700; color: var(--sub); }
+.est-total { margin: 0; font-family: var(--round); font-weight: 900; font-size: clamp(32px, 4vw, 44px); line-height: 1.15; color: var(--red); font-variant-numeric: tabular-nums; }
+.est-per { margin: 2px 0 0; font-size: 13px; color: var(--sub); }
+.est-lines { list-style: none; margin: 10px 0 14px; padding: 0; }
+.est-lines li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px dashed #d3d9e6; font-size: 13px; font-variant-numeric: tabular-nums; }
+.est-lines li span:first-child { color: var(--sub); }
+.est-msg { width: 100%; min-height: 180px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font: 400 13px/1.7 var(--sans); resize: vertical; }
+.est-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.est-actions .btn { padding: 11px 18px; font-size: 14px; }
+.copied { font-size: 13px; font-weight: 700; color: #1f7a4d; }
+.est-note, .mailline { margin: 10px 0 0; font-size: 12px; color: var(--sub); }
 .mailline code { font-family: inherit; color: var(--ink); font-weight: 700; user-select: all; }
-.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* clients */
-.clients { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
-.clients li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); transition: padding .5s var(--ease), color .3s; }
-.clients li:hover { padding-left: 14px; color: var(--cut); }
-.clients b { font-family: var(--disp); font-weight: var(--disp-w); font-size: clamp(24px, 3.4vw, 44px); letter-spacing: .02em; }
-.clients span { font-family: var(--en); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.clients { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.clients li { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.clients .av { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--ai-lt); color: var(--ai); font-family: var(--round); font-weight: 900; }
+.clients b { display: block; font-size: 15px; line-height: 1.4; }
+.clients span { font-size: 12px; color: var(--sub); font-variant-numeric: tabular-nums; }
+
+/* flow */
+.flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: st; }
+.flow li { position: relative; padding: 18px; background: #fff; border: 1px solid var(--line); border-radius: 14px; counter-increment: st; }
+.flow li::before { content: "STEP " counter(st); display: block; margin-bottom: 4px; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--ai); }
+.flow b { display: block; font-family: var(--round); font-size: 16px; }
+.flow p { margin: 4px 0 0; font-size: 13px; color: var(--sub); }
 
 /* contact */
-.contact { margin-top: clamp(80px, 12vw, 160px); padding-block: clamp(80px, 12vw, 150px); background: var(--ink); color: var(--bg); }
-.contact h2 { margin: 0; font-family: var(--disp); font-weight: var(--disp-w); font-size: clamp(30px, 8.4vw, 140px); line-height: 1.1; letter-spacing: -.01em; }
-.contact h2 em { font-style: normal; color: var(--cut); }
-.contact h2 .mask > span, .head h2.mask > span { white-space: nowrap; }
-.contact .row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 40px; }
-.mail { font-family: var(--en); font-weight: 500; font-size: clamp(18px, 2.4vw, 28px); user-select: all; }
-.contact .btn { background: var(--bg); color: var(--ink); border-color: var(--bg); }
-.contact .btn:hover { background: var(--cut); color: #fff; border-color: var(--cut); }
-.contact .btn.ghost { background: transparent; color: var(--bg); }
-.foot { padding-block: 22px 32px; background: var(--ink); color: #8d8a83; font-family: var(--en); font-size: 12px; }
-.foot .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid #2c2b29; padding-top: 18px; }
+.contact { padding-block: clamp(56px, 8vw, 96px); }
+.contact .box { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; align-items: center; padding: clamp(24px, 4vw, 48px); border-radius: 24px; background: var(--ai); color: #fff; }
+.contact h2 { margin: 0; font-weight: 900; font-size: clamp(24px, 3.2vw, 34px); line-height: 1.45; }
+.contact p { margin: 10px 0 0; opacity: .9; }
+.contact .row { display: grid; gap: 10px; }
+.mail { display: block; padding: 12px 16px; border-radius: 12px; background: rgba(255, 255, 255, .12); font-weight: 700; font-size: clamp(16px, 2vw, 20px); user-select: all; word-break: break-all; }
+.contact .btn { background: #fff; color: var(--ai); border-color: #fff; }
+.contact .btn:hover { background: var(--ai-lt); border-color: var(--ai-lt); color: var(--ai-dk); }
+.contact .btn.ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .6); }
+.contact .btn.ghost:hover { background: rgba(255, 255, 255, .12); }
+.foot { padding-block: 26px 34px; border-top: 1px solid var(--line); color: var(--sub); font-size: 13px; }
+.foot .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.foot a { color: var(--sub); }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .nav ul { display: none; }
-  .hero-sub { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .hero-sub p { grid-column: 1 / -1; }
+  .nav .cta { margin-left: auto; }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); }
   .price { grid-template-columns: minmax(0, 1fr); }
+  .est { position: static; }
+  .bar { position: static; }
   .bar .sp { display: none; }
+  .about { grid-template-columns: minmax(0, 1fr); }
+  .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact .box { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 640px) {
-  .hl { grid-template-columns: minmax(0, 1fr); }
-  .hl .s { aspect-ratio: 9 / 16; max-width: 260px; }
+@media (max-width: 560px) {
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stats li { padding: 10px; }
   .g-tall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .row2 { grid-template-columns: minmax(0, 1fr); }
+  .flow { grid-template-columns: minmax(0, 1fr); }
+  .logo small { display: none; }
+  .bar select, .bar input[type="search"] { flex: 1 1 140px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mask > span, .fade, .c, .hl a, .hero h1 .ch { transition: none; transform: none; opacity: 1; clip-path: none; }
-  .op { display: none; }
+  html { scroll-behavior: auto; }
+  .c { animation: none; }
+  .btn, .pics a { transition: none; }
 }
 </style>
 </head>
 <body>
 
-<div class="op" id="op" aria-hidden="true"><div class="stagebox"><div class="name"><span>さ</span><span>村</span><span>井</span></div><div><div class="tl" id="optl"><div class="track"></div><div class="track"></div><div class="track"></div><span class="ph"></span></div><div class="meta"><span id="optc">00:00:00:00</span><span>SEQ_01 — さ村井</span></div></div><p class="sub2">CLIP EDITOR — TOKYO</p></div></div>
-
-<header class="nav"><div class="wrap"><a class="name" href="#top">さ村井</a><ul><li><a href="#works">WORKS</a></li><li><a href="#thumbs">THUMBNAIL</a></li><li><a href="#price">PRICE</a></li><li><a href="#clients">CLIENTS</a></li><li><a href="#contact">CONTACT</a></li></ul></div></header>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top"><i>さ</i><span><b>さ村井</b><small>切り抜き動画編集</small></span></a>
+  <ul><li><a href="#works">制作実績</a></li><li><a href="#thumbs">サムネイル</a></li><li><a href="#price">料金</a></li><li><a href="#clients">ご依頼実績</a></li><li><a href="#flow">ご依頼の流れ</a></li></ul>
+  <a class="btn cta" href="#contact">相談する</a>
+</div></header>
 
 <main id="top">
-  <section class="wrap hero" id="hero">
-    <div class="hero-top"><span>CLIP EDITOR — TOKYO</span><span><i class="dot"></i>依頼受付中</span></div>
-    <h1 aria-label="さ村井"><span class="cl"><span class="ch">さ</span><span class="ch">村</span><span class="ch">井</span></span></h1>
-    <div class="hero-sub">
-      <p class="fade">切り抜き動画編集者。<br>配信のいちばんの瞬間を、短く、強く。</p>
-      <div class="stat fade" style="transition-delay:.1s"><b data-count="wide">0</b><span>本の横動画</span></div>
-      <div class="stat fade" style="transition-delay:.2s"><b data-count="tall">0</b><span>本のショート</span></div>
-      <div class="stat fade" style="transition-delay:.3s"><b data-count="views">0</b><span>合計再生回数</span></div>
-    </div>
-  </section>
-
-  <div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
-
-  <section class="wrap sec" id="works" aria-labelledby="works-h">
-    <div class="head"><div><span class="k">01 — WORKS</span><h2 class="mask" id="works-h"><span>つくった動画</span></h2></div><p class="fade">押すと YouTube で再生します。横動画とショートを切り替えて見られます。</p></div>
-    <div class="hl" id="hl"></div>
-
-    <div class="bar" style="margin-top:clamp(48px,6vw,80px)">
-      <div class="tabs" role="group" aria-label="種類">
-        <button class="tab" data-k="v" aria-pressed="true">横動画<span class="n"></span></button>
-        <button class="tab" data-k="s" aria-pressed="false">ショート<span class="n"></span></button>
-        <button class="tab" data-k="all" aria-pressed="false">すべて<span class="n"></span></button>
-      </div>
-      <label class="tog"><input type="checkbox" id="onlyClient"> 依頼作品だけ</label>
-      <span class="sp"></span>
-      <select id="cast" aria-label="ライバーで絞り込む"><option value="">すべてのライバー</option></select>
-      <select id="period" aria-label="時期で絞り込む"><option value="">すべての時期</option></select>
-      <select id="sort" aria-label="並べ替え"><option value="views">再生回数が多い順</option><option value="viewsAsc">再生回数が少ない順</option><option value="new">新しい順</option><option value="old">古い順</option><option value="long">長い順</option><option value="short">短い順</option></select>
-      <input id="q" type="search" placeholder="タイトル・ライバー名" aria-label="作品を検索">
-    </div>
-    <p class="count" id="count"></p>
-    <div id="grid"></div>
-    <div class="more"><button class="btn ghost" id="moreBtn" type="button">もっと見る</button></div>
-  </section>
-
-  <section class="wrap sec" id="thumbs" aria-labelledby="thumbs-h">
-    <div class="head"><div><span class="k">02 — THUMBNAIL</span><h2 class="mask" id="thumbs-h"><span>サムネイル制作例</span></h2></div><p class="fade">実際に使っていただいたサムネイルをまとめています。</p></div>
-    <p class="fade" style="margin:0 0 18px;color:var(--muted)">使用サムネイル制作例↓</p>
-    <a class="btn" href="https://f.io/qZTeIpCH" target="_blank" rel="noopener">サムネイル制作例を見る ↗</a>
-  </section>
-
-  <section class="wrap sec" id="price" aria-labelledby="price-h">
-    <div class="head"><div><span class="k">03 — PRICE</span><h2 class="mask" id="price-h"><span>料金・見積もり</span></h2></div><p class="fade">表示はすべて税込です。右のシミュレーターで、金額の目安と依頼文がすぐにできます。</p></div>
-    <div class="price">
-      <div class="fade">
-        <table class="ptable">
-          <thead><tr><th>メニュー</th><th>通常</th><th>初回</th><th>長期</th></tr></thead>
-          <tbody>
-            <tr><th>ショート動画</th><td>3,000円</td><td class="f">2,000円</td><td class="f">2,000円</td></tr>
-            <tr><th>横動画<small>0:01〜7:59</small></th><td>8,000円</td><td class="f">6,000円</td><td class="f">6,000円</td></tr>
-            <tr><th>横動画<small>8:00〜14:59</small></th><td>15,000円</td><td class="f">10,000円</td><td class="f">12,000円</td></tr>
-            <tr><th>横動画<small>15:00〜19:59</small></th><td>18,000円</td><td class="f">13,000円</td><td class="f">15,000円</td></tr>
-            <tr><th>横動画<small>20:00以上</small></th><td colspan="3" class="ask">要相談</td></tr>
-            <tr><th>企画系動画<small>ショート</small></th><td>5,000円</td><td class="f">5,000円</td><td class="f">5,000円</td></tr>
-            <tr><th>サムネイル</th><td>1,000円</td><td class="f">0円</td><td class="f">500円</td></tr>
-          </tbody>
-        </table>
-        <ul class="pnotes">
-          <li>企画系動画：いただいた素材のイラストを動かし、ストーリーにテロップを入れます</li>
-          <li>シーン選びもおまかせ ＋1,000円（アーカイブ2時間以上 さらに＋1,000円／5時間以上 さらに＋2,000円）</li>
-          <li>出演2人以上は 1人ごとに ＋1,000円（長期は ＋500円）</li>
-          <li>修正は3回まで無料。納期の目安はショート・サムネイル 即日〜2日、横動画 2日〜1週間</li>
-          <li>長期：3か月以上継続 かつ 月にショート15本以上 または 横動画10本以上</li>
-          <li>お支払いは銀行振込など（PayPay・PayPal は不可）</li>
+  <section class="hero" id="hero">
+    <div class="wrap">
+      <div>
+        <span class="status"><i></i>ただいまご依頼を受け付けています</span>
+        <h1><span class="nw">配信のいちばん</span><span class="nw">面白いところを、</span><br><span class="nw"><span class="mk">見やすい切り抜き</span>に。</span></h1>
+        <p class="lead">にじさんじを中心に、<b>切り抜き動画の編集</b>をしているさ村井です。フルテロップの横動画からショートまで、テンポよく、最後まで見てもらえる動画をつくります。</p>
+        <div class="acts">
+          <a class="btn" href="#price">料金と見積もりを見る <span class="ar">→</span></a>
+          <a class="btn ghost" href="#works">制作実績を見る</a>
+        </div>
+        <ul class="stats">
+          <li><b data-count="wide">0</b><span>本の横動画</span></li>
+          <li><b data-count="tall">0</b><span>本のショート</span></li>
+          <li><b data-count="views">0</b><span>合計再生回数</span></li>
         </ul>
       </div>
+      <div class="pics" id="hl"></div>
+    </div>
+  </section>
 
-      <div class="est fade" id="estimate">
-        <form id="estimate-form">
-          <h3>見積もりシミュレーター</h3>
-          <fieldset class="field"><legend>動画の種類</legend><div class="choices">
-            <label><input type="radio" name="plan" value="short" checked><span>ショート</span></label>
-            <label><input type="radio" name="plan" value="long1"><span>横動画 〜7:59</span></label>
-            <label><input type="radio" name="plan" value="long2"><span>横動画 8:00〜14:59</span></label>
-            <label><input type="radio" name="plan" value="long3"><span>横動画 15:00〜19:59</span></label>
-            <label><input type="radio" name="plan" value="long4"><span>横動画 20:00〜</span></label>
-            <label><input type="radio" name="plan" value="plan"><span>企画系動画（ショート）</span></label>
-          </div></fieldset>
-          <fieldset class="field"><legend>料金プラン</legend><div class="choices">
-            <label><input type="radio" name="mode" value="first" checked><span>はじめて</span></label>
-            <label><input type="radio" name="mode" value="normal"><span>通常</span></label>
-            <label><input type="radio" name="mode" value="long"><span>長期</span></label>
-          </div></fieldset>
-          <div class="row2">
-            <label class="field"><span>本数</span><input class="input" name="qty" type="number" min="1" max="60" value="1" inputmode="numeric"></label>
-            <label class="field"><span>出演人数（1本あたり）</span><input class="input" name="cast" type="number" min="1" max="20" value="1" inputmode="numeric"></label>
+  <section class="sec" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="head"><h2 id="about-h">できること</h2></div>
+      <div class="about">
+        <article><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></div><h3>横動画の切り抜き</h3><p>フルテロップ・効果音入り。アーカイブからのシーン選びもおまかせいただけます。</p></article>
+        <article><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 18h2"/></svg></div><h3>ショート動画</h3><p>最初の1秒で止まってもらえる構成に。即日〜2日でお届けします。</p></article>
+        <article><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg></div><h3>サムネイル・企画動画</h3><p>サムネイル制作や、いただいたイラストを動かす企画動画にも対応しています。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="works" aria-labelledby="works-h">
+    <div class="wrap">
+      <div class="head"><h2 id="works-h">制作実績</h2><p>サムネイルを押すと YouTube で再生します。</p></div>
+      <div class="bar">
+        <div class="tabs" role="group" aria-label="種類">
+          <button class="tab" data-k="v" aria-pressed="true">横動画<span class="n"></span></button>
+          <button class="tab" data-k="s" aria-pressed="false">ショート<span class="n"></span></button>
+          <button class="tab" data-k="all" aria-pressed="false">すべて<span class="n"></span></button>
+        </div>
+        <label class="tog"><input type="checkbox" id="onlyClient"> ご依頼作品だけ</label>
+        <span class="sp"></span>
+        <select id="cast" aria-label="ライバーで絞り込む"><option value="">すべてのライバー</option></select>
+        <select id="period" aria-label="時期で絞り込む"><option value="">すべての時期</option></select>
+        <select id="sort" aria-label="並べ替え"><option value="views">再生回数が多い順</option><option value="viewsAsc">再生回数が少ない順</option><option value="new">新しい順</option><option value="old">古い順</option><option value="long">長い順</option><option value="short">短い順</option></select>
+        <input id="q" type="search" placeholder="タイトル・ライバー名で検索" aria-label="作品を検索">
+      </div>
+      <p class="count" id="count"></p>
+      <div id="grid"></div>
+      <div class="more"><button class="btn ghost" id="moreBtn" type="button">もっと見る</button></div>
+    </div>
+  </section>
+
+  <section class="sec" id="thumbs" aria-labelledby="thumbs-h">
+    <div class="wrap">
+      <div class="head"><h2 id="thumbs-h">サムネイル制作例</h2></div>
+      <div class="thumb-box">
+        <p><b>実際に使っていただいたサムネイル</b>まとめて1ページで見られます。</p>
+        <a class="btn" href="https://f.io/qZTeIpCH" target="_blank" rel="noopener">制作例を見る <span class="ar">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="price" aria-labelledby="price-h">
+    <div class="wrap">
+      <div class="head"><h2 id="price-h">料金と見積もり</h2><p>表示はすべて税込です。赤字ははじめての方・長期の方向けの割引価格です。</p></div>
+      <div class="price">
+        <div class="panel">
+          <h3>料金表</h3>
+          <div class="tablewrap">
+          <table class="ptable">
+            <thead><tr><th>メニュー</th><th>通常</th><th>はじめて</th><th>長期</th></tr></thead>
+            <tbody>
+              <tr><th>ショート動画</th><td>3,000円</td><td class="f">2,000円</td><td class="f">2,000円</td></tr>
+              <tr><th>横動画<small>0:01〜7:59</small></th><td>8,000円</td><td class="f">6,000円</td><td class="f">6,000円</td></tr>
+              <tr><th>横動画<small>8:00〜14:59</small></th><td>15,000円</td><td class="f">10,000円</td><td class="f">12,000円</td></tr>
+              <tr><th>横動画<small>15:00〜19:59</small></th><td>18,000円</td><td class="f">13,000円</td><td class="f">15,000円</td></tr>
+              <tr><th>横動画<small>20:00以上</small></th><td colspan="3" class="ask">ご相談ください</td></tr>
+              <tr><th>企画系動画<small>ショート</small></th><td>5,000円</td><td class="f">5,000円</td><td class="f">5,000円</td></tr>
+              <tr><th>サムネイル</th><td>1,000円</td><td class="f">0円</td><td class="f">500円</td></tr>
+            </tbody>
+          </table>
           </div>
-          <div class="checks"><label><input type="checkbox" name="clip"> シーン選びもおまかせ</label><label><input type="checkbox" name="thumb"> サムネイルも依頼</label></div>
-          <fieldset class="field"><legend>アーカイブの長さ（おまかせの場合）</legend><div class="choices">
-            <label><input type="radio" name="arc" value="0" checked disabled><span>2時間未満</span></label>
-            <label><input type="radio" name="arc" value="1" disabled><span>2時間以上</span></label>
-            <label><input type="radio" name="arc" value="2" disabled><span>5時間以上</span></label>
-          </div></fieldset>
-          <div class="row2">
-            <label class="field"><span>お名前・活動名</span><input class="input" name="name" type="text" autocomplete="nickname"></label>
-            <label class="field"><span>希望納期</span><input class="input" name="deadline" type="text" placeholder="例：11月末まで"></label>
+          <ul class="pnotes">
+            <li>企画系動画：いただいた素材のイラストを動かし、ストーリーにテロップを入れます</li>
+            <li>シーン選びもおまかせ ＋1,000円（アーカイブ2時間以上 さらに＋1,000円／5時間以上 さらに＋2,000円）</li>
+            <li>出演2人以上は 1人ごとに ＋1,000円（長期は ＋500円）</li>
+            <li>修正は3回まで無料。納期の目安はショート・サムネイル 即日〜2日、横動画 2日〜1週間</li>
+            <li>長期：3か月以上継続 かつ 月にショート15本以上 または 横動画10本以上</li>
+            <li>お支払いは銀行振込など（PayPay・PayPal は不可）</li>
+          </ul>
+        </div>
+
+        <div class="panel est" id="estimate">
+          <form id="estimate-form">
+            <h3>見積もりシミュレーター</h3>
+            <fieldset class="field"><legend>動画の種類</legend><div class="choices">
+              <label><input type="radio" name="plan" value="short" checked><span>ショート</span></label>
+              <label><input type="radio" name="plan" value="long1"><span>横動画 〜7:59</span></label>
+              <label><input type="radio" name="plan" value="long2"><span>横動画 8:00〜14:59</span></label>
+              <label><input type="radio" name="plan" value="long3"><span>横動画 15:00〜19:59</span></label>
+              <label><input type="radio" name="plan" value="long4"><span>横動画 20:00〜</span></label>
+              <label><input type="radio" name="plan" value="plan"><span>企画系動画（ショート）</span></label>
+            </div></fieldset>
+            <fieldset class="field"><legend>料金プラン</legend><div class="choices">
+              <label><input type="radio" name="mode" value="first" checked><span>はじめて</span></label>
+              <label><input type="radio" name="mode" value="normal"><span>通常</span></label>
+              <label><input type="radio" name="mode" value="long"><span>長期</span></label>
+            </div></fieldset>
+            <div class="row2">
+              <label class="field"><span>本数</span><input class="input" name="qty" type="number" min="1" max="60" value="1" inputmode="numeric"></label>
+              <label class="field"><span>出演人数（1本あたり）</span><input class="input" name="cast" type="number" min="1" max="20" value="1" inputmode="numeric"></label>
+            </div>
+            <div class="checks"><label><input type="checkbox" name="clip"> シーン選びもおまかせ</label><label><input type="checkbox" name="thumb"> サムネイルも依頼</label></div>
+            <fieldset class="field"><legend>アーカイブの長さ（おまかせの場合）</legend><div class="choices">
+              <label><input type="radio" name="arc" value="0" checked disabled><span>2時間未満</span></label>
+              <label><input type="radio" name="arc" value="1" disabled><span>2時間以上</span></label>
+              <label><input type="radio" name="arc" value="2" disabled><span>5時間以上</span></label>
+            </div></fieldset>
+            <div class="row2">
+              <label class="field"><span>お名前・活動名</span><input class="input" name="name" type="text" autocomplete="nickname"></label>
+              <label class="field"><span>希望納期</span><input class="input" name="deadline" type="text" placeholder="例：1月末まで"></label>
+            </div>
+            <label class="field"><span>チャンネル URL</span><input class="input" name="channel" type="url" placeholder="https://www.youtube.com/@..."></label>
+            <label class="field"><span>内容・ご要望</span><textarea class="textarea" name="note" placeholder="切り抜きたい配信、雰囲気、参考動画など"></textarea></label>
+          </form>
+          <div class="res" aria-live="polite">
+            <p class="lab">お見積もり（目安・税込）</p>
+            <p class="est-total" id="est-total">¥2,000</p>
+            <p class="est-per" id="est-per"></p>
+            <ul class="est-lines" id="est-lines"></ul>
+            <label class="visually-hidden" for="est-message">依頼文</label>
+            <textarea class="est-msg" id="est-message"></textarea>
+            <div class="est-actions">
+              <a class="btn" id="est-mail" href="mailto:uta40344@gmail.com">メールで送る</a>
+              <button class="btn ghost" type="button" id="est-copy">依頼文をコピー</button>
+              <a class="btn ghost" id="est-foriio" href="https://www.foriio.com/3murai" target="_blank" rel="noopener">foriio から相談</a>
+              <span class="copied" id="est-copied" hidden>コピーしました</span>
+            </div>
+            <p class="mailline">メールが開かない場合は、依頼文をコピーして <code>uta40344@gmail.com</code> へお送りください。</p>
+            <p class="est-note">金額は料金表にもとづく目安です。</p>
           </div>
-          <label class="field"><span>チャンネル URL</span><input class="input" name="channel" type="url" placeholder="https://www.youtube.com/@..."></label>
-          <label class="field"><span>内容・要望</span><textarea class="textarea" name="note" placeholder="切り抜きたい配信、雰囲気、参考動画など"></textarea></label>
-        </form>
-        <div class="res" aria-live="polite">
-          <p class="est-total" id="est-total">¥2,000</p>
-          <p class="est-per" id="est-per"></p>
-          <ul class="est-lines" id="est-lines"></ul>
-          <label class="visually-hidden" for="est-message">依頼文</label>
-          <textarea class="est-msg" id="est-message"></textarea>
-          <div class="est-actions">
-            <a class="btn" id="est-mail" href="mailto:uta40344@gmail.com">メールで送る</a>
-            <button class="btn ghost" type="button" id="est-copy">依頼文をコピー</button>
-            <a class="btn ghost" id="est-foriio" href="https://www.foriio.com/3murai" target="_blank" rel="noopener">foriio から相談</a>
-            <span class="copied" id="est-copied" hidden>コピーしました</span>
-          </div>
-          <p class="mailline">メールが開かない場合は、依頼文をコピーして <code>uta40344@gmail.com</code> へ。</p>
-          <p class="est-note">金額は料金表にもとづく目安です。</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="wrap sec" id="clients" aria-labelledby="cl-h">
-    <div class="head"><div><span class="k">04 — CLIENTS</span><h2 class="mask" id="cl-h"><span>ご依頼いただいた方</span></h2></div></div>
-    <ul class="clients" id="clientList"></ul>
+  <section class="sec" id="clients" aria-labelledby="cl-h">
+    <div class="wrap">
+      <div class="head"><h2 id="cl-h">ご依頼いただいた方</h2><p>ありがとうございます。</p></div>
+      <ul class="clients" id="clientList"></ul>
+    </div>
+  </section>
+
+  <section class="sec alt" id="flow" aria-labelledby="flow-h">
+    <div class="wrap">
+      <div class="head"><h2 id="flow-h">ご依頼の流れ</h2></div>
+      <ol class="flow">
+        <li><b>ご相談</b><p>見積もりシミュレーターの依頼文を、メールか foriio でお送りください。</p></li>
+        <li><b>お見積もり・日程</b><p>内容と納期を確認して、金額とお届け日をお伝えします。</p></li>
+        <li><b>制作・確認</b><p>完成したらお送りします。修正は3回まで無料です。</p></li>
+        <li><b>納品・お支払い</b><p>OKをいただいたら納品です。お支払いは銀行振込などで。</p></li>
+      </ol>
+    </div>
   </section>
 
   <section class="contact" id="contact" aria-labelledby="ct-h">
-    <div class="wrap">
-      <h2 id="ct-h"><span class="mask"><span>あなたの配信の、</span></span><span class="mask"><span><em>いちばん</em>を切り抜く。</span></span></h2>
-      <div class="row fade">
+    <div class="wrap"><div class="box">
+      <div>
+        <h2 id="ct-h">まずはお気軽にご相談ください</h2>
+        <p>「この配信を切り抜いてほしい」くらいの一言でも大丈夫です。2日以内にお返事します。</p>
+      </div>
+      <div class="row">
         <span class="mail">uta40344@gmail.com</span>
         <button class="btn" id="copyMail" type="button">アドレスをコピー</button>
-        <a class="btn ghost" href="#price">料金・見積もり</a>
+        <a class="btn ghost" href="#estimate">見積もりを作る</a>
       </div>
-    </div>
+    </div></div>
   </section>
 </main>
-<footer class="foot"><div class="wrap"><span>© 2026 さ村井</span><a href="https://charascene.github.io/" target="_blank" rel="noopener" style="text-decoration:none">Charascène ↗</a></div></footer>
+<footer class="foot"><div class="wrap"><span>© 2026 さ村井</span><a href="https://charascene.github.io/" target="_blank" rel="noopener">Charascène ↗</a></div></footer>
 
 <script src="works-data.js?v=202612070914"></script>
 <script src="livers.js?v=202612070914"></script>
@@ -420,44 +472,6 @@ fieldset.field { border: 0; padding: 0; min-width: 0; }
   function when(w) { return ISO.test(w.when || "") ? w.when.replace(/-/g, "/") : w.when; }
   function ym(w) { return ISO.test(w.when || "") ? w.when.slice(0, 7) : ""; }
 
-  // ---------- opening: an edit timeline plays the name, then collapses and lifts ----------
-  var op = $("op"), opTimers = [];
-  (function build() {
-    // [track, left%, width%, colour]
-    var CLIPS = [[0, 2, 26, "w"], [0, 30, 18, "g"], [0, 50, 30, "w"], [0, 82, 16, "g"],
-                 [1, 8, 14, "r"], [1, 40, 12, "r"], [1, 72, 14, "r"],
-                 [2, 0, 100, "g"]];
-    var tracks = op.querySelectorAll(".track");
-    CLIPS.forEach(function (c, i) {
-      var el = document.createElement("i");
-      el.className = "clip " + c[3];
-      el.style.left = c[1] + "%"; el.style.width = c[2] + "%"; el.style.setProperty("--d", i);
-      tracks[c[0]].appendChild(el);
-    });
-  })();
-  function revealHero() { $("hero").classList.add("is-in"); countUp(); }
-  function playOpening() {
-    opTimers.forEach(clearTimeout); opTimers = [];
-    $("hero").classList.remove("is-in");
-    op.className = "op"; void op.offsetWidth; op.className = "op run";
-    var t0 = Date.now(), tcEl = $("optc");
-    var iv = setInterval(function () { var f = Math.floor((Date.now() - t0) / 1000 * 24); tcEl.textContent = "00:00:0" + Math.floor(f / 24) + ":" + String(f % 24).padStart(2, "0"); }, 42);
-    opTimers.push(setTimeout(function () { clearInterval(iv); op.className = "op run out"; }, 4700));
-    opTimers.push(setTimeout(revealHero, 5000));
-    opTimers.push(setTimeout(function () { op.className = "op gone"; }, 5300));
-  }
-  op.addEventListener("click", function () { opTimers.forEach(clearTimeout); op.className = "op gone"; revealHero(); });
-  var seen = false;
-  try { seen = sessionStorage.getItem("samurai-op") === "1"; } catch (e) {}
-  if (seen || reduce) { op.className = "op gone"; revealHero(); }
-  else { try { sessionStorage.setItem("samurai-op", "1"); } catch (e) {} setTimeout(playOpening, 200); }
-  // the name in the nav plays the opening again
-  document.querySelector(".nav .name").addEventListener("click", function (e) {
-    e.preventDefault();
-    var h = document.documentElement, sb = h.style.scrollBehavior; h.style.scrollBehavior = "auto"; window.scrollTo(0, 0); h.style.scrollBehavior = sb;
-    if (!reduce) playOpening();
-  });
-
   var counted = false;
   function countUp() {
     if (counted) return; counted = true;
@@ -472,37 +486,21 @@ fieldset.field { border: 0; padding: 0; min-width: 0; }
     });
   }
 
-  // ---------- marquee that leans with scroll speed ----------
-  var words = ["切り抜き", "ショート", "サムネイル", "企画動画", "テロップ", "効果音"];
-  var mq = $("mq");
-  mq.innerHTML = words.concat(words, words, words).map(function (w) { return "<span>" + w + "</span>"; }).join("");
-  var mx = 0, vel = 0, lastY = window.scrollY;
-  (function loop() {
-    var y = window.scrollY; vel += ((y - lastY) - vel) * .1; lastY = y;
-    if (!reduce) {
-      mx -= .6 + Math.min(Math.abs(vel) * .25, 14);
-      var half = mq.scrollWidth / 2; if (-mx > half) mx += half;
-      mq.style.transform = "translate3d(" + mx.toFixed(1) + "px,0,0) skewX(" + Math.max(-12, Math.min(12, -vel * .3)).toFixed(2) + "deg)";
-    }
-    requestAnimationFrame(loop);
-  })();
-
   // ---------- reveal ----------
   var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
   }, { rootMargin: "0px 0px -8% 0px" }) : null;
   function watch(el) { if (io) io.observe(el); else el.classList.add("is-in"); }
-  document.querySelectorAll(".sec .mask, .sec .fade, .contact .mask, .contact .fade").forEach(watch);
+  countUp();
 
   // ---------- highlight: top video + top short ----------
   var topV = wide.slice().sort(function (a, b) { return b.views - a.views; })[0];
   var topS = tall.slice().sort(function (a, b) { return b.views - a.views; })[0];
   function hl(w, cls, label) {
     return '<a class="' + cls + '" href="' + url(w) + '" target="_blank" rel="noopener"><img src="' + img(w) + '" alt="" decoding="async">' +
-      '<div class="ov"><span class="lb">' + label + '</span><p class="tt">' + esc(w.title) + '</p><span class="vv">' + fmt(w.views) + '回再生</span></div></a>';
+      '<div class="cap"><span class="lb">' + label + '</span><p class="tt">' + esc(w.title) + '</p><span class="vv">' + fmt(w.views) + '回再生</span></div></a>';
   }
-  $("hl").innerHTML = (topV ? hl(topV, "v", "MOST WATCHED — VIDEO") : "") + (topS ? hl(topS, "s", "MOST WATCHED — SHORT") : "");
-  watch($("hl"));
+  $("hl").innerHTML = (topV ? hl(topV, "v", "いちばん見られた横動画") : "") + (topS ? hl(topS, "s", "人気のショート") : "");
 
   // ---------- works ----------
   // Who appears in each work: hashtags from YouTube (livers.js), the client's name, and liver names found in the title
@@ -599,13 +597,13 @@ fieldset.field { border: 0; padding: 0; min-width: 0; }
     }).sort(SORTS[state.sort] || SORTS.views);
   }
   function card(w) {
-    var tag = w.src === "client" ? '<span class="tag">依頼 ' + esc(w.who) + '</span>' : "";
+    var tag = w.src === "client" ? '<span class="tag">ご依頼 ' + esc(w.who) + '</span>' : "";
     if (w.kind === "s") {
-      return '<a class="c s" href="' + url(w) + '" target="_blank" rel="noopener"><div class="ph"><img src="' + img(w) + '" alt="" loading="lazy" decoding="async">' + tag +
-        '<span class="go">YouTube ↗</span><div class="ov"><p class="t">' + esc(w.title) + '</p><span class="vv">' + fmt(w.views) + '回再生</span></div></div></a>';
+      return '<a class="c s" href="' + url(w) + '" target="_blank" rel="noopener"><div class="ph"><img src="' + img(w) + '" alt="" loading="lazy" decoding="async">' + tag + '</div>' +
+        '<div class="body"><p class="t">' + esc(w.title) + '</p><p class="meta"><b>' + fmt(w.views) + '回再生</b></p></div></a>';
     }
     return '<a class="c v" href="' + url(w) + '" target="_blank" rel="noopener"><div class="ph"><img src="' + img(w) + '" alt="" loading="lazy" decoding="async">' + tag +
-      '<span class="go">▶ YouTube</span></div><p class="meta"><b>' + fmt(w.views) + '回再生</b><span>' + esc(when(w)) + (w.dur ? '　' + esc(w.dur) : '') + '</span></p><p class="t">' + esc(w.title) + '</p></a>';
+      (w.dur ? '<span class="dur">' + esc(w.dur) + '</span>' : '') + '</div><div class="body"><p class="t">' + esc(w.title) + '</p><p class="meta"><b>' + fmt(w.views) + '回再生</b><span>' + esc(when(w)) + '</span></p></div></a>';
   }
   function render(append) {
     var r = list(), grid = $("grid");
@@ -613,7 +611,7 @@ fieldset.field { border: 0; padding: 0; min-width: 0; }
     var start = append ? grid.children.length : 0;
     var html = r.slice(start, state.shown).map(card).join("");
     if (append) grid.insertAdjacentHTML("beforeend", html); else grid.innerHTML = html;
-    [].slice.call(grid.children, start).forEach(function (el, i) { el.style.transitionDelay = (i % 6) * 50 + "ms"; watch(el); });
+    [].slice.call(grid.children, start).forEach(function (el, i) { el.style.animationDelay = (i % 6) * 40 + "ms"; watch(el); });
     var label = [state.period ? state.period.replace("-", "年") + (state.period.length > 4 ? "月" : "年") : "", state.cast].filter(Boolean).join("・");
     $("count").textContent = (label ? label + "：" : "") + r.length + " 本中 " + Math.min(state.shown, r.length) + " 本を表示";
     $("moreBtn").hidden = state.shown >= r.length;
@@ -624,7 +622,7 @@ fieldset.field { border: 0; padding: 0; min-width: 0; }
   var by = {};
   client.forEach(function (w) { (by[w.who] = by[w.who] || { n: 0, v: 0 }); by[w.who].n++; by[w.who].v += w.views; });
   $("clientList").innerHTML = Object.keys(by).sort(function (a, b) { return by[b].n - by[a].n; }).map(function (k) {
-    return "<li><b>" + esc(k) + " 様</b><span>" + by[k].n + " 本 ・ " + fmt(by[k].v) + " 回再生</span></li>";
+    return '<li><span class="av" aria-hidden="true">' + esc(k.charAt(0)) + '</span><div><b>' + esc(k) + ' 様</b><span>' + by[k].n + " 本 ・ 合計 " + fmt(by[k].v) + " 回再生</span></div></li>";
   }).join("");
 
   $("copyMail").addEventListener("click", function () {
