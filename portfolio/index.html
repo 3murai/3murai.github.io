@@ -3,238 +3,244 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>さ村井　切り抜き動画編集</title>
+<title>Samurai — Clip Editor</title>
 <meta name="description" content="切り抜き動画編集者 さ村井の作品集。横動画とショートの制作実績、料金、見積もり。">
 <style>
 :root {
-  --paper: #f7f5f0;
-  --ink: #1a1a1a;
-  --sub: #6b6862;
-  --rule: #cfcac0;
-  --accent: #9c2b23;
-  --mincho: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Hiragino Mincho Pro", "BIZ UDPMincho", "MS PMincho", serif;
-  --gothic: "Yu Gothic", "YuGothic", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Meiryo", sans-serif;
+  --bg: #ffffff;
+  --ink: #111111;
+  --sub: #767676;
+  --rule: #e2e2e2;
+  --hi: #0038ff;
+  --sans: "Helvetica Neue", Helvetica, Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
   color-scheme: light;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-padding-top: 24px; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--gothic); font-weight: 500; font-size: 15px; line-height: 1.9; letter-spacing: .03em; -webkit-font-smoothing: antialiased; }
+html { scroll-padding-top: 64px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
 img { max-width: 100%; display: block; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--hi); outline-offset: 2px; }
+.wrap { max-width: 1440px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
 
-/* 左：縦書きの名前と目次（PC）。右：本文。 */
-.page { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; }
-.side { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 40px 0 36px 40px; border-right: 1px solid var(--rule); }
-.side .name { writing-mode: vertical-rl; font-family: var(--mincho); font-weight: 600; font-size: 44px; letter-spacing: .3em; line-height: 1; margin: 0; text-decoration: none; }
-.side .role { writing-mode: vertical-rl; margin: 0 0 0 4px; font-family: var(--mincho); font-size: 13px; letter-spacing: .4em; color: var(--sub); }
-.side .top { display: flex; gap: 6px; }
-.side nav ol { margin: 0; padding: 0; list-style: none; font-size: 13px; line-height: 2.3; }
-.side nav a { text-decoration: none; }
-.side nav a:hover { color: var(--accent); }
-.side .mailto { margin-top: 18px; font-size: 12px; color: var(--sub); word-break: break-all; }
+/* top bar */
+.bar-top { position: sticky; top: 0; z-index: 40; background: var(--bg); border-bottom: 1px solid var(--ink); }
+.bar-top .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; align-items: center; height: 52px; font-size: 14px; }
+.bar-top .name { grid-column: span 3; font-weight: 700; text-decoration: none; letter-spacing: -.01em; }
+.bar-top .name span { font-weight: 400; color: var(--sub); }
+.bar-top nav { grid-column: 4 / span 9; display: flex; gap: 28px; justify-content: flex-end; }
+.bar-top nav a { text-decoration: none; }
+.bar-top nav a:hover { color: var(--hi); }
 
-main { padding: 40px clamp(20px, 5vw, 72px) 0; min-width: 0; }
-section { padding-block: 0 96px; }
-h2 { display: flex; align-items: baseline; gap: 16px; margin: 0 0 28px; padding-bottom: 10px; border-bottom: 1px solid var(--ink); font-family: var(--mincho); font-weight: 600; font-size: 22px; letter-spacing: .15em; }
-h2 small { font-family: var(--gothic); font-weight: 500; font-size: 12px; letter-spacing: .05em; color: var(--sub); }
-
-/* はじめに */
-.intro { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); padding-bottom: 96px; }
-.intro .latest { display: block; text-decoration: none; }
-.intro .latest .ph { aspect-ratio: 16 / 9; background: #ddd8cc; overflow: hidden; }
+/* intro */
+.intro { padding-block: 72px 88px; border-bottom: 1px solid var(--ink); }
+.intro .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 16px; }
+.intro h1 { grid-column: 1 / span 9; margin: 0; font-weight: 700; font-size: clamp(40px, 6vw, 84px); line-height: 1.02; letter-spacing: -.035em; }
+.intro h1 .jp { display: block; margin-top: 18px; font-size: clamp(16px, 1.6vw, 20px); font-weight: 400; letter-spacing: 0; line-height: 1.6; color: var(--sub); }
+.intro .info { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; font-size: 14px; }
+.intro .info div { border-top: 1px solid var(--rule); padding-top: 10px; }
+.intro .info dt { color: var(--sub); font-size: 12px; }
+.intro .info dd { margin: 2px 0 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.intro .info .ok::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: #1fbf5f; vertical-align: 1px; }
+.intro .latest { grid-column: 1 / span 7; display: block; text-decoration: none; }
+.intro .latest .ph { aspect-ratio: 16 / 9; overflow: hidden; background: #eee; }
 .intro .latest img { width: 100%; height: 100%; object-fit: cover; }
-.intro .latest .cap { margin: 8px 0 0; font-size: 12px; color: var(--sub); }
-.intro .latest .cap b { color: var(--ink); font-weight: 600; }
-.intro .words p { margin: 0 0 1.2em; font-family: var(--mincho); font-size: 16px; line-height: 2.1; }
-.intro .words .first { font-size: 20px; line-height: 1.9; }
-.facts { margin: 26px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--sub); border-top: 1px solid var(--rule); }
-.facts li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
-.facts b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.intro .latest .cap { margin: 10px 0 0; font-size: 13px; color: var(--sub); }
+.intro .latest .cap b { color: var(--ink); font-weight: 700; }
+.intro .about { grid-column: 9 / span 4; align-self: end; margin: 0; font-size: 15px; line-height: 1.75; }
+.intro .about p { margin: 0 0 1em; }
 
-/* 作品 */
-.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin: 0 0 8px; font-size: 13px; }
-.tabs { display: flex; gap: 18px; }
-.tab { padding: 0 0 2px; border: 0; border-bottom: 1px solid transparent; background: none; color: var(--sub); font: inherit; cursor: pointer; }
-.tab .n { margin-left: 4px; font-size: 11px; }
-.tab[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+/* sections */
+.sec { padding-block: 64px 96px; border-bottom: 1px solid var(--ink); }
+.shead { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; align-items: baseline; margin-bottom: 32px; }
+.shead h2 { grid-column: span 6; margin: 0; font-weight: 700; font-size: clamp(32px, 4vw, 56px); line-height: 1; letter-spacing: -.03em; }
+.shead h2 small { margin-left: 12px; font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--sub); }
+.shead p { grid-column: 7 / span 6; margin: 0; font-size: 14px; color: var(--sub); text-align: right; }
+
+/* works */
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 12px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: 14px; }
+.tabs { display: flex; gap: 20px; }
+.tab { padding: 0; border: 0; background: none; color: var(--sub); font: inherit; cursor: pointer; }
+.tab .n { margin-left: 4px; font-size: 11px; vertical-align: super; }
+.tab[aria-pressed="true"] { color: var(--ink); font-weight: 700; }
 .tog { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
-.tog input { accent-color: var(--accent); }
+.tog input { accent-color: var(--ink); margin: 0; }
 .filters .sp { flex: 1; }
-.filters select, .filters input[type="search"] { height: 32px; padding: 0 6px; border: 0; border-bottom: 1px solid var(--rule); background: transparent; color: var(--ink); font: inherit; font-size: 13px; max-width: 100%; }
-.filters input[type="search"] { width: 180px; }
-.count { margin: 10px 0 0; font-size: 12px; color: var(--sub); }
-
-.g-wide { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 34px 22px; margin-top: 18px; }
-.g-tall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 28px 16px; margin-top: 18px; }
-.g-mix { column-width: 200px; column-gap: 18px; margin-top: 18px; }
-.g-mix > a { break-inside: avoid; margin-bottom: 28px; }
+.filters select, .filters input[type="search"] { height: 30px; padding: 0 4px; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 14px; max-width: 100%; cursor: pointer; }
+.filters input[type="search"] { width: 170px; border-bottom: 1px solid var(--ink); cursor: text; }
+.count { margin: 12px 0 0; font-size: 12px; color: var(--sub); font-variant-numeric: tabular-nums; }
+.g-wide { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 40px 16px; margin-top: 24px; }
+.g-tall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: 32px 16px; margin-top: 24px; }
+.g-mix { column-width: 220px; column-gap: 16px; margin-top: 24px; }
+.g-mix > a { break-inside: avoid; margin-bottom: 32px; }
 .c { display: block; min-width: 0; text-decoration: none; }
-.c .ph { position: relative; overflow: hidden; background: #ddd8cc; }
+.c .ph { position: relative; overflow: hidden; background: #eee; }
 .c.v .ph { aspect-ratio: 16 / 9; }
 .c.s .ph { aspect-ratio: 9 / 16; }
-.c img { width: 100%; height: 100%; object-fit: cover; }
-.c:hover .t { text-decoration: underline; text-underline-offset: 3px; }
-.c .t { margin: 8px 0 0; font-size: 13.5px; line-height: 1.65; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.c .meta { margin: 2px 0 0; font-size: 11.5px; color: var(--sub); font-variant-numeric: tabular-nums; }
-.c .req { color: var(--accent); }
+.c img { width: 100%; height: 100%; object-fit: cover; transition: opacity .2s; }
+.c:hover img { opacity: .85; }
+.c:hover .t { color: var(--hi); }
+.c .t { margin: 10px 0 0; font-size: 14px; font-weight: 700; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.c .meta { margin: 4px 0 0; font-size: 12px; color: var(--sub); font-variant-numeric: tabular-nums; }
+.c .req { color: var(--ink); }
 .c.s .t { -webkit-line-clamp: 3; font-size: 13px; }
-.more { margin-top: 36px; }
-.more button { padding: 0 0 2px; border: 0; border-bottom: 1px solid var(--ink); background: none; color: var(--ink); font: inherit; cursor: pointer; }
+.more { margin-top: 40px; }
+.more button, .lnk { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.more button:hover, .lnk:hover { color: var(--hi); }
 
-/* 料金 */
-.price { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+/* rates */
+.price { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 16px; align-items: start; }
+.price > div:first-child { grid-column: span 6; }
+.price .est { grid-column: 8 / span 5; }
 .tablewrap { overflow-x: auto; }
 .ptable { width: 100%; min-width: 400px; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 14px; }
-.ptable th, .ptable td { padding: 10px 6px; border-bottom: 1px solid var(--rule); text-align: right; font-weight: 500; }
+.ptable th, .ptable td { padding: 11px 6px; border-bottom: 1px solid var(--rule); text-align: right; font-weight: 400; }
 .ptable th:first-child { text-align: left; padding-left: 0; }
-.ptable thead th { font-size: 12px; color: var(--sub); border-bottom-color: var(--ink); }
-.ptable tbody th small { margin-left: 6px; font-size: 11.5px; color: var(--sub); }
-.ptable td.f { color: var(--accent); }
+.ptable thead th { font-size: 12px; color: var(--sub); border-bottom: 1px solid var(--ink); }
+.ptable tbody th { font-weight: 700; }
+.ptable tbody th small { margin-left: 6px; font-weight: 400; font-size: 12px; color: var(--sub); }
+.ptable td.f { font-weight: 700; }
 .ptable td.ask { text-align: center; color: var(--sub); }
-.pnotes { margin: 18px 0 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--sub); line-height: 1.8; }
-.pnotes li { padding: 3px 0 3px 1.2em; text-indent: -1.2em; }
-.pnotes li::before { content: "・"; }
-.est h3 { margin: 0 0 14px; font-family: var(--mincho); font-weight: 600; font-size: 16px; letter-spacing: .1em; }
-.field { display: grid; gap: 4px; margin: 0 0 14px; }
+.pnotes { margin: 20px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--sub); line-height: 1.7; }
+.pnotes li { padding: 4px 0; border-bottom: 1px solid var(--rule); }
+.est h3 { margin: 0 0 16px; font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+.field { display: grid; gap: 4px; margin: 0 0 16px; }
 .field > span, .field legend { font-size: 12px; color: var(--sub); }
 fieldset.field { border: 0; padding: 0; min-width: 0; }
-.choices { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13.5px; }
-.choices label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
-.choices input { accent-color: var(--accent); margin: 0; }
+.choices { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
+.choices label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.choices input { accent-color: var(--ink); margin: 0; }
 .choices input:disabled + span { opacity: .4; }
-.row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.input, .textarea { width: 100%; padding: 6px 0; border: 0; border-bottom: 1px solid var(--rule); background: transparent; color: var(--ink); font: inherit; font-size: 14px; }
-.input:focus, .textarea:focus { outline: 0; border-bottom-color: var(--ink); }
+.row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.input, .textarea { width: 100%; padding: 6px 0; border: 0; border-bottom: 1px solid var(--ink); background: transparent; color: var(--ink); font: inherit; font-size: 14px; }
+.input:focus, .textarea:focus { outline: 0; border-bottom-color: var(--hi); }
 .textarea { resize: vertical; min-height: 64px; }
-.checks { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 14px; font-size: 13.5px; }
-.checks label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
-.checks input { accent-color: var(--accent); margin: 0; }
-.res { margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--ink); }
+.checks { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-bottom: 16px; font-size: 14px; }
+.checks label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.checks input { accent-color: var(--ink); margin: 0; }
+.res { margin-top: 8px; padding-top: 18px; border-top: 1px solid var(--ink); }
 .res .lab { margin: 0; font-size: 12px; color: var(--sub); }
-.est-total { margin: 0; font-family: var(--mincho); font-weight: 600; font-size: 40px; line-height: 1.3; font-variant-numeric: tabular-nums; }
-.est-per { margin: 0; font-size: 12.5px; color: var(--sub); }
-.est-lines { list-style: none; margin: 10px 0 14px; padding: 0; }
-.est-lines li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--rule); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.est-total { margin: 0; font-weight: 700; font-size: 56px; line-height: 1.05; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.est-per { margin: 4px 0 0; font-size: 13px; color: var(--sub); }
+.est-lines { list-style: none; margin: 12px 0 16px; padding: 0; }
+.est-lines li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--rule); font-size: 13px; font-variant-numeric: tabular-nums; }
 .est-lines li span:first-child { color: var(--sub); }
-.est-msg { width: 100%; min-height: 170px; padding: 10px; border: 1px solid var(--rule); background: #fbfaf7; color: var(--ink); font: inherit; font-size: 13px; line-height: 1.75; resize: vertical; }
-.est-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: 12px; font-size: 14px; }
-.est-actions a, .est-actions button { padding: 0 0 2px; border: 0; border-bottom: 1px solid var(--ink); background: none; color: var(--ink); font: inherit; text-decoration: none; cursor: pointer; }
-.est-actions #est-mail { color: var(--accent); border-bottom-color: var(--accent); }
-.copied { font-size: 12.5px; color: var(--accent); }
+.est-msg { width: 100%; min-height: 170px; padding: 10px; border: 1px solid var(--rule); background: #fafafa; color: var(--ink); font: inherit; font-size: 13px; line-height: 1.7; resize: vertical; }
+.est-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 14px; font-size: 14px; }
+.est-actions a, .est-actions button { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.est-actions #est-mail { padding: 10px 18px; background: var(--ink); color: #fff; text-decoration: none; }
+.est-actions #est-mail:hover { background: var(--hi); }
+.copied { font-size: 13px; color: var(--hi); }
 .est-note, .mailline { margin: 10px 0 0; font-size: 12px; color: var(--sub); }
 .mailline code { font-family: inherit; color: var(--ink); user-select: all; }
 
-/* 依頼者・頼み方・連絡先 */
-.clients { margin: 0; padding: 0; list-style: none; columns: 2 280px; column-gap: 40px; }
-.clients li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--rule); break-inside: avoid; }
-.clients span { font-size: 12px; color: var(--sub); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.flow { margin: 0; padding: 0; list-style: none; counter-reset: f; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-.flow li { counter-increment: f; font-size: 13.5px; color: var(--sub); }
-.flow li::before { content: counter(f, cjk-ideographic); display: block; font-family: var(--mincho); font-size: 22px; color: var(--ink); }
-.flow b { display: block; margin: 4px 0 2px; color: var(--ink); font-weight: 600; }
-.contact p { margin: 0 0 14px; font-family: var(--mincho); font-size: 16px; }
-.contact .mail { font-family: var(--mincho); font-size: clamp(20px, 2.6vw, 30px); user-select: all; word-break: break-all; }
-.contact .row { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; font-size: 14px; }
-.contact .row button, .contact .row a { padding: 0 0 2px; border: 0; border-bottom: 1px solid var(--ink); background: none; color: var(--ink); font: inherit; text-decoration: none; cursor: pointer; }
-footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 28px 0 36px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--sub); }
+/* clients / process / contact */
+.clients { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 0 16px; margin: 0; padding: 0; list-style: none; }
+.clients li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--rule); font-weight: 700; }
+.clients span { font-weight: 400; font-size: 13px; color: var(--sub); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.flow { margin: 0; padding: 0; list-style: none; counter-reset: f; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.flow li { counter-increment: f; padding-top: 12px; border-top: 1px solid var(--ink); font-size: 14px; color: var(--sub); }
+.flow li::before { content: counter(f, decimal-leading-zero); display: block; margin-bottom: 18px; font-size: 13px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.flow b { display: block; margin-bottom: 4px; color: var(--ink); font-size: 16px; }
+.contact { padding-block: 72px 56px; }
+.contact .mail { display: block; font-weight: 700; font-size: clamp(30px, 5.4vw, 80px); letter-spacing: -.035em; line-height: 1.05; text-decoration: none; word-break: break-all; }
+.contact .mail:hover { color: var(--hi); }
+.contact p { margin: 16px 0 0; color: var(--sub); }
+.contact .row { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 18px; font-size: 14px; }
+.contact .row button, .contact .row a { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+footer { border-top: 1px solid var(--ink); }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 18px 28px; font-size: 12px; color: var(--sub); }
 
 @media (max-width: 900px) {
-  .page { grid-template-columns: minmax(0, 1fr); }
-  .side { position: static; height: auto; flex-direction: row; align-items: flex-start; gap: 18px; padding: 24px 20px 18px; border-right: 0; border-bottom: 1px solid var(--rule); }
-  .side .name { font-size: 34px; }
-  .side nav ol { line-height: 2; }
-  .side .mailto { display: none; }
-  main { padding-top: 32px; }
-  .intro, .price { grid-template-columns: minmax(0, 1fr); }
+  .bar-top nav { display: none; }
+  .bar-top .name { grid-column: 1 / -1; }
+  .intro h1, .intro .latest, .intro .about { grid-column: 1 / -1; }
+  .intro .info { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shead h2, .shead p { grid-column: 1 / -1; text-align: left; }
+  .price > div:first-child, .price .est { grid-column: 1 / -1; }
   .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .filters .sp { display: none; }
 }
 @media (max-width: 520px) {
   .g-tall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .row2 { grid-template-columns: minmax(0, 1fr); }
+  .flow { grid-template-columns: minmax(0, 1fr); }
   .filters select, .filters input[type="search"] { flex: 1 1 130px; width: auto; }
 }
 </style>
 </head>
 <body>
-<div class="page">
-  <aside class="side">
-    <div class="top"><a class="name" href="#top">さ村井</a><p class="role">切り抜き動画編集</p></div>
-    <nav aria-label="目次"><ol>
-      <li><a href="#works">作品</a></li>
-      <li><a href="#price">料金・見積もり</a></li>
-      <li><a href="#clients">ご依頼いただいた方</a></li>
-      <li><a href="#flow">頼み方</a></li>
-      <li><a href="#contact">連絡先</a></li>
-    </ol><p class="mailto">uta40344@gmail.com</p></nav>
-  </aside>
+<header class="bar-top"><div class="wrap">
+  <a class="name" href="#top">Samurai <span>さ村井</span></a>
+  <nav aria-label="Menu"><a href="#work">Work</a><a href="#rates">Rates</a><a href="#clients">Clients</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+</div></header>
 
-  <main id="top">
-    <div class="intro">
-      <a class="latest" id="latest" href="#works"></a>
-      <div class="words">
-        <p class="first">配信の切り抜き動画を編集しています。</p>
-        <p>長い配信の中から面白いところを選んで、テロップと効果音を入れて、横動画やショートにまとめています。にじさんじの切り抜きが中心です。</p>
-        <p>このページの動画は、ご依頼いただいたものと、自分のチャンネル「にじさんじ大好き侍」に投稿したものです。</p>
-        <ul class="facts">
-          <li><span>横動画</span><b data-count="wide">0</b></li>
-          <li><span>ショート</span><b data-count="tall">0</b></li>
-          <li><span>再生回数の合計</span><b data-count="views">0</b></li>
+<main id="top">
+  <section class="intro"><div class="wrap">
+    <h1>Clip editor for live&#8209;stream highlights.<span class="jp">配信の切り抜き動画を編集しています。にじさんじの切り抜きが中心です。</span></h1>
+    <dl class="info">
+      <div><dt>Based in</dt><dd>Tokyo, Japan</dd></div>
+      <div><dt>Status</dt><dd class="ok">Available for work</dd></div>
+      <div><dt>Videos / Shorts</dt><dd><span data-count="wide">0</span> / <span data-count="tall">0</span></dd></div>
+      <div><dt>Total views</dt><dd data-count="views">0</dd></div>
+    </dl>
+    <a class="latest" id="latest" href="#work"></a>
+    <div class="about">
+      <p>長い配信の中から面白いところを選んで、テロップと効果音を入れ、横動画やショートにまとめています。</p>
+      <p>このページの動画は、ご依頼いただいたものと、自分のチャンネル「にじさんじ大好き侍」に投稿したものです。</p>
+      <p><a class="lnk" href="#rates">Rates &amp; estimate →</a></p>
+    </div>
+  </div></section>
+
+  <section class="sec" id="work" aria-labelledby="works-h"><div class="wrap">
+    <div class="shead"><h2 id="works-h">Work<small>作品</small></h2><p>サムネイルを押すと YouTube で開きます。サムネイル制作例は<a href="https://f.io/qZTeIpCH" target="_blank" rel="noopener">こちら</a>。</p></div>
+    <div class="filters">
+      <div class="tabs" role="group" aria-label="種類">
+        <button class="tab" data-k="v" aria-pressed="true">Videos<span class="n"></span></button>
+        <button class="tab" data-k="s" aria-pressed="false">Shorts<span class="n"></span></button>
+        <button class="tab" data-k="all" aria-pressed="false">All<span class="n"></span></button>
+      </div>
+      <label class="tog"><input type="checkbox" id="onlyClient"> ご依頼作品のみ</label>
+      <span class="sp"></span>
+      <select id="cast" aria-label="ライバーで絞り込む"><option value="">ライバー</option></select>
+      <select id="period" aria-label="時期で絞り込む"><option value="">時期</option></select>
+      <select id="sort" aria-label="並べ替え"><option value="views">再生回数が多い順</option><option value="viewsAsc">再生回数が少ない順</option><option value="new">新しい順</option><option value="old">古い順</option><option value="long">長い順</option><option value="short">短い順</option></select>
+      <input id="q" type="search" placeholder="Search" aria-label="作品を検索">
+    </div>
+    <p class="count" id="count"></p>
+    <div id="grid"></div>
+    <div class="more"><button id="moreBtn" type="button">Load more</button></div>
+  </div></section>
+
+  <section class="sec" id="rates" aria-labelledby="price-h"><div class="wrap">
+    <div class="shead"><h2 id="price-h">Rates<small>料金・見積もり</small></h2><p>すべて税込。太字ははじめての方・長期の方の料金です。</p></div>
+    <div class="price">
+      <div>
+        <div class="tablewrap">
+        <table class="ptable">
+          <thead><tr><th>メニュー</th><th>通常</th><th>はじめて</th><th>長期</th></tr></thead>
+          <tbody>
+            <tr><th>ショート動画</th><td>3,000円</td><td class="f">2,000円</td><td class="f">2,000円</td></tr>
+            <tr><th>横動画<small>0:01〜7:59</small></th><td>8,000円</td><td class="f">6,000円</td><td class="f">6,000円</td></tr>
+            <tr><th>横動画<small>8:00〜14:59</small></th><td>15,000円</td><td class="f">10,000円</td><td class="f">12,000円</td></tr>
+            <tr><th>横動画<small>15:00〜19:59</small></th><td>18,000円</td><td class="f">13,000円</td><td class="f">15,000円</td></tr>
+            <tr><th>横動画<small>20:00以上</small></th><td colspan="3" class="ask">ご相談ください</td></tr>
+            <tr><th>企画系動画<small>ショート</small></th><td>5,000円</td><td class="f">5,000円</td><td class="f">5,000円</td></tr>
+            <tr><th>サムネイル</th><td>1,000円</td><td class="f">0円</td><td class="f">500円</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <ul class="pnotes">
+          <li>企画系動画：いただいた素材のイラストを動かし、ストーリーにテロップを入れます</li>
+          <li>シーン選びもおまかせ ＋1,000円（アーカイブ2時間以上 さらに＋1,000円／5時間以上 さらに＋2,000円）</li>
+          <li>出演2人以上は 1人ごとに ＋1,000円（長期は ＋500円）</li>
+          <li>修正は3回まで無料。納期の目安はショート・サムネイル 即日〜2日、横動画 2日〜1週間</li>
+          <li>長期：3か月以上継続 かつ 月にショート15本以上 または 横動画10本以上</li>
+          <li>お支払いは銀行振込など（PayPay・PayPal は不可）</li>
         </ul>
       </div>
-    </div>
-
-    <section id="works" aria-labelledby="works-h">
-      <h2 id="works-h">作品<small>サムネイルを押すと YouTube で開きます</small></h2>
-      <div class="filters">
-        <div class="tabs" role="group" aria-label="種類">
-          <button class="tab" data-k="v" aria-pressed="true">横動画<span class="n"></span></button>
-          <button class="tab" data-k="s" aria-pressed="false">ショート<span class="n"></span></button>
-          <button class="tab" data-k="all" aria-pressed="false">すべて<span class="n"></span></button>
-        </div>
-        <label class="tog"><input type="checkbox" id="onlyClient"> ご依頼作品のみ</label>
-        <span class="sp"></span>
-        <select id="cast" aria-label="ライバーで絞り込む"><option value="">ライバー</option></select>
-        <select id="period" aria-label="時期で絞り込む"><option value="">時期</option></select>
-        <select id="sort" aria-label="並べ替え"><option value="views">再生回数が多い順</option><option value="viewsAsc">再生回数が少ない順</option><option value="new">新しい順</option><option value="old">古い順</option><option value="long">長い順</option><option value="short">短い順</option></select>
-        <input id="q" type="search" placeholder="検索" aria-label="作品を検索">
-      </div>
-      <p class="count" id="count"></p>
-      <div id="grid"></div>
-      <div class="more"><button id="moreBtn" type="button">もっと見る</button></div>
-      <p class="count" style="margin-top:28px">サムネイルの制作例は<a href="https://f.io/qZTeIpCH" target="_blank" rel="noopener">こちら</a>にまとめています。</p>
-    </section>
-
-    <section id="price" aria-labelledby="price-h">
-      <h2 id="price-h">料金・見積もり<small>すべて税込</small></h2>
-      <div class="price">
-        <div>
-          <div class="tablewrap">
-          <table class="ptable">
-            <thead><tr><th>メニュー</th><th>通常</th><th>はじめて</th><th>長期</th></tr></thead>
-            <tbody>
-              <tr><th>ショート動画</th><td>3,000円</td><td class="f">2,000円</td><td class="f">2,000円</td></tr>
-              <tr><th>横動画<small>0:01〜7:59</small></th><td>8,000円</td><td class="f">6,000円</td><td class="f">6,000円</td></tr>
-              <tr><th>横動画<small>8:00〜14:59</small></th><td>15,000円</td><td class="f">10,000円</td><td class="f">12,000円</td></tr>
-              <tr><th>横動画<small>15:00〜19:59</small></th><td>18,000円</td><td class="f">13,000円</td><td class="f">15,000円</td></tr>
-              <tr><th>横動画<small>20:00以上</small></th><td colspan="3" class="ask">ご相談ください</td></tr>
-              <tr><th>企画系動画<small>ショート</small></th><td>5,000円</td><td class="f">5,000円</td><td class="f">5,000円</td></tr>
-              <tr><th>サムネイル</th><td>1,000円</td><td class="f">0円</td><td class="f">500円</td></tr>
-            </tbody>
-          </table>
-          </div>
-          <ul class="pnotes">
-            <li>企画系動画：いただいた素材のイラストを動かし、ストーリーにテロップを入れます</li>
-            <li>シーン選びもおまかせ ＋1,000円（アーカイブ2時間以上 さらに＋1,000円／5時間以上 さらに＋2,000円）</li>
-            <li>出演2人以上は 1人ごとに ＋1,000円（長期は ＋500円）</li>
-            <li>修正は3回まで無料。納期の目安はショート・サムネイル 即日〜2日、横動画 2日〜1週間</li>
-            <li>長期：3か月以上継続 かつ 月にショート15本以上 または 横動画10本以上</li>
-            <li>お支払いは銀行振込など（PayPay・PayPal は不可）</li>
-          </ul>
-        </div>
-        <div class="est" id="estimate">
+      <div class="est" id="estimate">
 <form id="estimate-form">
             <h3>見積もりシミュレーター</h3>
             <fieldset class="field"><legend>動画の種類</legend><div class="choices">
@@ -267,51 +273,49 @@ footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wr
             <label class="field"><span>チャンネル URL</span><input class="input" name="channel" type="url" placeholder="https://www.youtube.com/@..."></label>
             <label class="field"><span>内容・ご要望</span><textarea class="textarea" name="note" placeholder="切り抜きたい配信、雰囲気、参考動画など"></textarea></label>
           </form>
-          <div class="res" aria-live="polite">
-            <p class="lab">お見積もり（目安）</p>
-            <p class="est-total" id="est-total">¥2,000</p>
-            <p class="est-per" id="est-per"></p>
-            <ul class="est-lines" id="est-lines"></ul>
-            <label class="visually-hidden" for="est-message">依頼文</label>
-            <textarea class="est-msg" id="est-message"></textarea>
-            <div class="est-actions">
-              <a id="est-mail" href="mailto:uta40344@gmail.com">メールで送る</a>
-              <button type="button" id="est-copy">依頼文をコピー</button>
-              <a id="est-foriio" href="https://www.foriio.com/3murai" target="_blank" rel="noopener">foriio から相談</a>
-              <span class="copied" id="est-copied" hidden>コピーしました</span>
-            </div>
-            <p class="mailline">メールが開かない場合は、依頼文をコピーして <code>uta40344@gmail.com</code> へお送りください。</p>
-            <p class="est-note">金額は料金表にもとづく目安です。</p>
+        <div class="res" aria-live="polite">
+          <p class="lab">Estimate（目安）</p>
+          <p class="est-total" id="est-total">¥2,000</p>
+          <p class="est-per" id="est-per"></p>
+          <ul class="est-lines" id="est-lines"></ul>
+          <label class="visually-hidden" for="est-message">依頼文</label>
+          <textarea class="est-msg" id="est-message"></textarea>
+          <div class="est-actions">
+            <a id="est-mail" href="mailto:uta40344@gmail.com">メールで送る</a>
+            <button type="button" id="est-copy">依頼文をコピー</button>
+            <a id="est-foriio" href="https://www.foriio.com/3murai" target="_blank" rel="noopener">foriio</a>
+            <span class="copied" id="est-copied" hidden>コピーしました</span>
           </div>
+          <p class="mailline">メールが開かない場合は、依頼文をコピーして <code>uta40344@gmail.com</code> へお送りください。</p>
+          <p class="est-note">金額は料金表にもとづく目安です。</p>
         </div>
       </div>
-    </section>
+    </div>
+  </div></section>
 
-    <section id="clients" aria-labelledby="cl-h">
-      <h2 id="cl-h">ご依頼いただいた方</h2>
-      <ul class="clients" id="clientList"></ul>
-    </section>
+  <section class="sec" id="clients" aria-labelledby="cl-h"><div class="wrap">
+    <div class="shead"><h2 id="cl-h">Clients<small>ご依頼いただいた方</small></h2></div>
+    <ul class="clients" id="clientList"></ul>
+  </div></section>
 
-    <section id="flow" aria-labelledby="flow-h">
-      <h2 id="flow-h">頼み方</h2>
-      <ol class="flow">
-        <li><b>見積もりを送る</b>上の見積もりでできた依頼文を、メールか foriio で送ってください。</li>
-        <li><b>金額と納期を決める</b>内容を確認して、金額とお届け日をお返事します。</li>
-        <li><b>編集・確認</b>できあがったらお送りします。修正は3回まで無料です。</li>
-        <li><b>納品・お支払い</b>OKをいただいたら納品です。お支払いは銀行振込などで。</li>
-      </ol>
-    </section>
+  <section class="sec" id="process" aria-labelledby="flow-h"><div class="wrap">
+    <div class="shead"><h2 id="flow-h">Process<small>頼み方</small></h2></div>
+    <ol class="flow">
+      <li><b>見積もりを送る</b>見積もりでできた依頼文を、メールか foriio で送ってください。</li>
+      <li><b>金額と納期を決める</b>内容を確認して、金額とお届け日をお返事します。</li>
+      <li><b>編集・確認</b>できあがったらお送りします。修正は3回まで無料です。</li>
+      <li><b>納品・お支払い</b>OKをいただいたら納品です。お支払いは銀行振込などで。</li>
+    </ol>
+  </div></section>
 
-    <section class="contact" id="contact" aria-labelledby="ct-h">
-      <h2 id="ct-h">連絡先</h2>
-      <p>ご依頼・ご相談は、メールでお気軽にどうぞ。</p>
-      <span class="mail">uta40344@gmail.com</span>
-      <div class="row"><button id="copyMail" type="button">アドレスをコピー</button><a href="#estimate">見積もりを作る</a></div>
-    </section>
-
-    <footer><span>© 2026 さ村井</span><a href="https://charascene.github.io/" target="_blank" rel="noopener">Charascène</a></footer>
-  </main>
-</div>
+  <section class="contact" id="contact" aria-labelledby="ct-h"><div class="wrap">
+    <h2 id="ct-h" class="visually-hidden">Contact</h2>
+    <a class="mail" href="mailto:uta40344@gmail.com">uta40344@gmail.com</a>
+    <p>ご依頼・ご相談はメールでどうぞ。</p>
+    <div class="row"><button id="copyMail" type="button">Copy address</button><a href="#estimate">Make an estimate</a></div>
+  </div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Samurai</span><a href="https://charascene.github.io/" target="_blank" rel="noopener">Charascène</a></div></footer>
 
 <script src="works-data.js?v=202612070914"></script>
 <script src="livers.js?v=202612070914"></script>
@@ -341,7 +345,7 @@ footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wr
   function ym(w) { return ISO.test(w.when || "") ? w.when.slice(0, 7) : ""; }
 
   function countUp() {
-    var vals = { wide: wide.length + " 本", tall: tall.length + " 本", views: fmt(total) + " 回" };
+    var vals = { wide: wide.length, tall: tall.length, views: total.toLocaleString("en-US") };
     document.querySelectorAll("[data-count]").forEach(function (el) { el.textContent = vals[el.dataset.count]; });
   }
   // ---------- reveal ----------
@@ -359,7 +363,7 @@ footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wr
     var el = $("latest");
     el.href = url(w); el.target = "_blank"; el.rel = "noopener";
     el.innerHTML = '<div class="ph"><img src="' + img(w).replace("hqdefault", "maxresdefault") + '" alt="" onerror="this.onerror=null;this.src=\'' + img(w) + '\'"></div>' +
-      '<p class="cap">最新の動画　<b>' + esc(w.title) + '</b>　' + esc(when(w)) + '</p>';
+      '<p class="cap">Latest — <b>' + esc(w.title) + '</b>　' + esc(when(w)) + '</p>';
   })();
 
   // ---------- works ----------
@@ -484,7 +488,7 @@ footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wr
   }).join("");
 
   $("copyMail").addEventListener("click", function () {
-    var b = this, done = function () { b.textContent = "コピーしました"; setTimeout(function () { b.textContent = "アドレスをコピー"; }, 1800); };
+    var b = this, done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy address"; }, 1800); };
     try { navigator.clipboard.writeText("uta40344@gmail.com").then(done, function () {}); } catch (e) {}
   });
 })();
